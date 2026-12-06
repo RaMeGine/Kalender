@@ -17,17 +17,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#16202e;--mute:#566478;--line:rgba(22,32,46,.12);--acc:#16202e;--accink:#fff;--over:#c2362b;--focus:#3a3fb8;
+  --ink:#16202e;--mute:#566478;--line:rgba(22,32,46,.12);--acc:#7c3aed;--accink:#fff;--over:#c2362b;--focus:#c026d3;
   --glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.93);--glassb:rgba(255,255,255,.85);--fill:rgba(22,32,46,.055);
-  --shadow:0 8px 28px rgba(40,60,110,.12);
-  --bgimg:radial-gradient(900px 520px at 8% -5%,#c6d2ff 0,transparent 60%),radial-gradient(700px 520px at 100% 18%,#b9efe5 0,transparent 60%),radial-gradient(820px 620px at 30% 110%,#ffd8c0 0,transparent 60%),#eef2f9;
+  --shadow:0 10px 30px rgba(88,40,140,.11);
+  --bgimg:radial-gradient(900px 560px at 4% -8%,#f5b8ec 0,transparent 60%),radial-gradient(760px 540px at 100% 14%,#c9b8ff 0,transparent 60%),radial-gradient(820px 620px at 25% 112%,#ffd2e6 0,transparent 62%),#f7f1fb;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --ink:#e8eef6;--mute:#9fb0c6;--line:rgba(255,255,255,.13);--acc:#e8eef6;--accink:#0f1621;--over:#ff8a7e;--focus:#9aa0ff;
-  --glass:rgba(28,38,58,.6);--glass2:rgba(22,30,46,.95);--glassb:rgba(255,255,255,.1);--fill:rgba(255,255,255,.07);
+  --ink:#e8eef6;--mute:#9fb0c6;--line:rgba(255,255,255,.13);--acc:#a855f7;--accink:#fff;--over:#ff8a7e;--focus:#e879f9;
+  --glass:rgba(30,22,48,.55);--glass2:rgba(22,30,46,.95);--glassb:rgba(255,255,255,.1);--fill:rgba(255,255,255,.07);
   --shadow:0 8px 28px rgba(0,0,0,.35);
-  --bgimg:radial-gradient(900px 520px at 8% -5%,#2b3b8f 0,transparent 60%),radial-gradient(700px 520px at 100% 18%,#0f5e57 0,transparent 60%),radial-gradient(820px 620px at 30% 110%,#5a2e4a 0,transparent 60%),#0b1020;
+  --bgimg:radial-gradient(900px 560px at 4% -8%,#6b1f7a 0,transparent 60%),radial-gradient(760px 540px at 100% 14%,#3b2a8c 0,transparent 60%),radial-gradient(820px 620px at 25% 112%,#5a1f4c 0,transparent 62%),#0c0817;
   color-scheme:dark;
 }}
 *{box-sizing:border-box}
@@ -195,6 +195,29 @@ main{max-width:680px;margin:0 auto;padding:26px 16px 120px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--acc);color:var(--accink);padding:9px 16px;border-radius:999px;font-size:.88rem;z-index:70;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px)}
 .toast .linkbtn{font-weight:700}
 @media (prefers-reduced-motion:no-preference){.task,.note{transition:opacity .2s,outline-color .15s}}
+
+/* ===== Design v3: feineres Glas, Pink-Lila-Akzent, mehr Platz ===== */
+:root{--accg:linear-gradient(135deg,#d946ef 0%,#7c3aed 100%);--shine:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root{--shine:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(255,255,255,.03)}}
+h1{background:linear-gradient(100deg,var(--ink) 40%,#c026d3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
+.sub{font-size:.95rem}
+.task,.note,.day,.empty,.tile,.cd,.bars,.sum,.authbox{box-shadow:var(--shadow),var(--shine);border-radius:20px}
+.task{padding:16px 16px 16px 14px}
+.tabs,.bnav{box-shadow:0 12px 34px rgba(88,40,140,.18),var(--shine)}
+.btn:not(.ghost){background:var(--accg);color:#fff;box-shadow:0 6px 18px rgba(168,85,247,.38)}
+.btn.ghost{box-shadow:var(--shine)}
+.tab[aria-selected=true]{background:var(--accg);color:#fff;box-shadow:0 4px 14px rgba(168,85,247,.38)}
+.seg button[aria-pressed=true],.chipf button[aria-pressed=true],.stat button.sel{background:var(--accg);color:#fff}
+.bnav button[aria-pressed=true]{background:var(--accg);color:#fff}
+.cd b{background:var(--accg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill.over{background:rgba(194,54,43,.12)}
+.task.open{outline-color:#c026d3}
+.task input[type=checkbox]{accent-color:var(--c)}
+.sum{background:var(--glass);border:1px solid var(--glassb);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.more{border-radius:16px}
+.search{border-radius:16px}
+@media (min-width:720px){main{max-width:760px}}
+@media (min-width:1024px){main{max-width:1120px;padding-top:34px}h1{font-size:2.6rem}.tabs{max-width:560px}.week{gap:14px}}
 </style>
 </head>
 <body data-mode="aufgaben">
@@ -322,7 +345,7 @@ var PRIO={1:"niedrig",2:"mittel",3:"hoch"};
 var REPL={day:"täglich",week:"wöchentlich",month:"monatlich"};
 var DAYS=["montag","dienstag","mittwoch","donnerstag","freitag","samstag","sonntag"];
 var CATS={};
-var S={tasks:[],notes:[],view:"heute",mode:"aufgaben",energy:"egal",n:3,week:0,catf:"alle",asec:"",q:"",open:{},showMore:false,showDone:false,confirmClean:false,ncat:"alle",nq:"",ntask:null,rq:"done"};
+var S={tasks:[],notes:[],view:"heute",mode:"aufgaben",energy:"egal",n:3,week:0,catf:"alle",asec:"",q:"",open:{},showMore:true,showDone:false,confirmClean:false,ncat:"alle",nq:"",ntask:null,rq:"done"};
 var SB=null,UID=null,EMAIL="",LEARN_URL="",KT={},KN={},KC={},dirty=false,syncing=false,again=false,syncTimer=null,retryTimer=null,lastRefresh=0,offlineMode=false;
 
 function $(id){return document.getElementById(id)}
@@ -469,7 +492,7 @@ function viewHeute(){
   if(S.tasks.length){
     h+='<div class="sum"><span><b>'+doneToday.length+'</b> heute erledigt</span><span><b>'+open+'</b> offen</span>'+(overdue?'<button type="button" class="pill over" data-act="overdue">'+overdue+' überfällig</button>':'')+'</div>';
   }
-  h+='<div class="bar"><span>Nur das Wichtigste für heute</span><span class="seg" role="group" aria-label="Energie jetzt">'+
+  h+='<div class="bar"><span>Was alles ansteht</span><span class="seg" role="group" aria-label="Energie jetzt">'+
     ["egal","low","high"].map(function(e){return '<button type="button" data-act="en" data-v="'+e+'" aria-pressed="'+(S.energy===e)+'">'+({egal:"Egal",low:"Wenig Energie",high:"Voll da"})[e]+'</button>'}).join("")+'</span></div>';
   if(!S.tasks.length)h+='<div class="empty">Noch keine Aufgaben.<br>Leg deine erste an und behalte alles im Blick.<br><button type="button" class="btn" data-act="new">Aufgabe hinzufügen</button></div>';
   else if(!top.length)h+='<div class="empty">'+(pool.length?'Für „Wenig Energie“ ist heute nichts dran.':'Heute ist nichts dran.')+'<br>Offene Aufgaben insgesamt: '+open+'.</div>';
